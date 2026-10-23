@@ -1,7 +1,15 @@
 {
-  "data_version": "2026-08-25.3",
-  "last_reviewed_at": "2026-08-25",
+  "data_version": "2026-10-23.1",
+  "last_reviewed_at": "2026-10-23",
   "sources": [
+    {
+      "id": "counterwatch_doctrine",
+      "name": "Counterwatch 독트린 상성·시너지 통계",
+      "url": "https://www.counterwatch.gg/stats/overwatch/heroes/doctrine",
+      "kind": "aggregated_matchup_data",
+      "checked_at": "2026-10-23",
+      "usage_note_ko": "최근 커뮤니티 매치의 결투·한타 결과와 듀오 성과를 활용하며, 절대적인 상성으로 해석하지 않습니다."
+    },
     {
       "id": "minmax_watch_matchups",
       "name": "minmax.watch 상성 데이터 — CounterPickGG·Counterwatch 종합",

@@ -1,13 +1,13 @@
 {
   "source": "https://overwatch.blizzard.com/ko-kr/heroes/",
-  "synced_at": "2026-08-17T05:07:36.677Z",
+  "synced_at": "2026-10-23T13:04:16.732Z",
   "heroes": {
     "ana": {
-      "groggy": {
-        "name": "혼미",
-        "description": "수면총에서 깨어난 적이 느려지고 2초에 걸쳐 50의 피해를 받습니다.",
-        "name_en": "Groggy",
-        "description_en": "Enemies waking from Sleep Dart are slowed and take 50 damage over 2 seconds."
+      "local_anesthetic": {
+        "name": "국소 마취",
+        "description": "수면총이 적중 시 폭발해 적을 둔화시키고 3초에 걸쳐 45의 피해를 줍니다.",
+        "name_en": "Local Anesthetic",
+        "description_en": "Sleep dart explodes on impact, slowing enemies and dealing 45 damage over 3 seconds."
       },
       "speed_serum": {
         "name": "가속 혈청",
@@ -179,9 +179,9 @@
       },
       "giddy_up": {
         "name": "이랴!",
-        "description": "구르기 사용 후, 캐서디가 1.5초에 걸쳐 사라지는 이동 속도 증가 효과를 얻습니다.",
+        "description": "구르기 사용 후, 캐서디가 1.5초에 걸쳐 사라지는 60%의 이동 속도 증가 효과를 얻습니다.",
         "name_en": "Giddy Up",
-        "description_en": "After using Combat Roll, Cassidy gains a speed boost that decays over 1.5 seconds."
+        "description_en": "After using Combat Roll, Cassidy gains a 60% movement speed boost that decays over 1.5 seconds."
       }
     },
     "dmon": {
@@ -194,7 +194,7 @@
       "meka_mobility": {
         "name": "MEKA 기동성",
         "description": "파워 배리어를 유지할 때 추진기 연료 비용이 30% 감소합니다.",
-        "name_en": "MEKA Mobilitiy",
+        "name_en": "MEKA Mobility",
         "description_en": "While holding Power Barrier, Propulsors fuel cost is reduced by 30%."
       },
       "overstrike": {
@@ -234,6 +234,32 @@
         "description": "R 키를 누르면 3초 동안 융합포의 집탄율이 75% 감소합니다.",
         "name_en": "Precision Fusion",
         "description_en": "Press R to reduce Fusion Cannons' spread by 75% for 3 seconds."
+      }
+    },
+    "doctrine": {
+      "saving_grace": {
+        "name": "은총",
+        "description": "활기 드론이 부착되면 생명력을 40 치유합니다.",
+        "name_en": "Saving Grace",
+        "description_en": "Invigorating Drones heal for 40 health when applied."
+      },
+      "sanguine_siphon": {
+        "name": "핏빛 흡수",
+        "description": "주입된 영겁의 홀로 준 피해의 50%만큼 치유됩니다.",
+        "name_en": "Sanguine Siphon",
+        "description_en": "Heal for 50% of damage dealt with Infused Eternal Scepter."
+      },
+      "transfusion": {
+        "name": "수혈",
+        "description": "준 피해와 치유에 따라 주입의 재사용 대기시간이 감소합니다.",
+        "name_en": "Transfusion",
+        "description_en": "Reduce Infuse's cooldown from damage and healing dealt."
+      },
+      "cost_of_life": {
+        "name": "생명의 대가",
+        "description": "최대 생명력을 25 희생합니다. 영겁의 홀 치유량이 20% 증가합니다.",
+        "name_en": "Cost of Life",
+        "description_en": "Sacrifice 25 maximum health. Eternal Scepter healing is increased by 20%."
       }
     },
     "domina": {
@@ -319,7 +345,7 @@
         "name": "제압 보장",
         "description": "오버라이드 프로토콜의 경량탄이 적을 1.5초 동안 30% 감속시킵니다.",
         "name_en": "Suppressive Security",
-        "description_en": "Override Protocol’s light rounds slow enemies by 30% for 1.5 second."
+        "description_en": "Override Protocol’s light rounds slow enemies by 30% for 1.5 seconds."
       },
       "enhanced_agility": {
         "name": "향상된 민첩성",
@@ -343,9 +369,9 @@
     "freja": {
       "relentless_barrage": {
         "name": "가혹한 포화",
-        "description": "정조준으로 명중 시 자동 화살 탄약 8발을 돌려받습니다.",
+        "description": "정조준으로 명중 시 자동 화살 탄약 5발을 돌려받습니다.",
         "name_en": "Relentless Barrage",
-        "description_en": "Direct hits with Take Aim refund 8 automatic bolt ammo."
+        "description_en": "Direct hits with Take Aim refund 5 automatic bolt ammo."
       },
       "momentum_boost": {
         "name": "가속 증폭",
@@ -635,9 +661,9 @@
       },
       "beat_drop": {
         "name": "비트 드롭",
-        "description": "소리 방벽을 시전하는 동안 볼륨을 높여라!가 활성화됩니다.",
+        "description": "소리 방벽을 시전한 후 4초 동안 볼륨을 높여라!가 활성화됩니다.",
         "name_en": "Beat Drop",
-        "description_en": "Amp it Up is active during Sound Barrier."
+        "description_en": "Amp It Up is active for 4 seconds after casting Sound Barrier."
       },
       "noise_violation": {
         "name": "소음 공해",
@@ -839,7 +865,7 @@
         "name": "맹공 형태",
         "description": "네메시스 형태가 활성화된 동안 처치 시 지속 시간이 2초 연장됩니다. 절멸 중에는 그 절반만 연장됩니다.",
         "name_en": "Relentless Form",
-        "description_en": "While Nemesis Form is active, eliminations extend the duration by 2 second. Half duration gained during Annihilation."
+        "description_en": "While Nemesis Form is active, eliminations extend the duration by 2 seconds. Half duration gained during Annihilation."
       },
       "prolonged_barrier": {
         "name": "연장된 방벽",
@@ -915,15 +941,15 @@
     "roadhog": {
       "scrap_hook": {
         "name": "고철 갈고리",
-        "description": "사슬 갈고리 명중 시 탄약을 2발 재장전합니다.",
+        "description": "사슬 갈고리 명중 시 탄약을 4발 재장전합니다.",
         "name_en": "Scrap Hook",
-        "description_en": "Chain Hook hits reload 2 ammo."
+        "description_en": "Chain Hook hits reload 4 ammo."
       },
-      "shrapnel_launcher": {
-        "name": "파편 발사기",
-        "description": "고철총 보조 발사의 사거리가 50% 늘어나고 탄 퍼짐이 25% 줄어듭니다.",
-        "name_en": "Shrapnel Launcher",
-        "description_en": "Extend the range of Scrap Gun's secondary fire by 50% and tighten its burst spread by 25%."
+      "here_piggy_piggy": {
+        "name": "이리 와 꼬마 돼지야",
+        "description": "돼재앙 사용 중 사슬 갈고리의 재사용 대기시간이 80% 감소합니다.",
+        "name_en": "Here, Piggy Piggy",
+        "description_en": "During Whole Hog, Chain Hook's cooldown is reduced by 80%."
       },
       "hogdrogen_exposure": {
         "name": "호그가스 노출",
@@ -931,19 +957,19 @@
         "name_en": "Hogdrogen Exposure",
         "description_en": "Take A Breather also heals nearby allies for 50% of its healing."
       },
-      "pulled_pork": {
-        "name": "풀드포크",
-        "description": "사슬 갈고리로 적을 끌어당긴 거리에 비례해 최대 300의 추가 생명력을 얻습니다.",
-        "name_en": "Pulled Pork",
-        "description_en": "Gain overhealth based on how far you pull enemies with Chain Hook, up to 300."
+      "toxic_exhaust": {
+        "name": "독기 배출",
+        "description": "쓰레기 압축기가 활성화된 동안 로드호그 앞에 있는 적을 30% 둔화하며 초당 20의 피해를 줍니다.",
+        "name_en": "Toxic Exhaust",
+        "description_en": "Enemies in front of Roadhog while Trash Compactor is active are slowed by 30% and take 20 damage per second."
       }
     },
     "shion": {
-      "rapid_reload": {
-        "name": "신속 재장전",
-        "description": "피하기 시 탄약 9발을 재장전합니다.",
-        "name_en": "Rapid Reload",
-        "description_en": "Evade reloads 9 ammo."
+      "survival_instinct": {
+        "name": "생존 본능",
+        "description": "피하기의 추가 생명력 지속 시간이 1초 증가합니다.",
+        "name_en": "Survival Instinct",
+        "description_en": "Evade's overhealth duration is increased by 1 second."
       },
       "x_machina": {
         "name": "X 마키나",
@@ -1069,11 +1095,11 @@
       }
     },
     "sombra": {
-      "encrypted_upload": {
-        "name": "암호화 업로드",
-        "description": "투명화 중에 해킹을 사용할 수 있으며, 해킹에 성공하면 은신의 지속 시간이 3초 증가합니다.",
-        "name_en": "Encrypted Upload",
-        "description_en": "Hack can be used while invisible, successful hacks increase the duration of stealth by 3 seconds."
+      "life_hack": {
+        "name": "생명력 해킹",
+        "description": "EMP가 주위 모든 아군에게 긴급 패치를 적용합니다.",
+        "name_en": "Life Hack",
+        "description_en": "EMP applies Hotfix to all nearby allies."
       },
       "ctrl_alt_esc": {
         "name": "CTRL ALT ESC",
@@ -1081,17 +1107,17 @@
         "name_en": "CTRL ALT ESC",
         "description_en": "Teleporting with Translocator while below half health initiates passive health regeneration."
       },
-      "high_speed_bandwidth": {
-        "name": "고속 대역폭",
-        "description": "해킹한 생명력 팩이 4초 동안 아군의 이동 속도를 25% 증가시키고 50의 추가 생명력을 부여합니다.",
-        "name_en": "High-Speed Bandwidth",
-        "description_en": "Hacked health packs provide allies with 25% increased movement speed and 50 overhealth for 4 seconds."
+      "data_packet": {
+        "name": "데이터 패킷",
+        "description": "긴급 패치로 생명력 팩을 해킹하면 기본 재사용 대기시간이 4초 감소합니다.",
+        "name_en": "Data Packet",
+        "description_en": "Hacking health packs with Hotfix reduces its main cooldown by 4 seconds."
       },
-      "viral_replication": {
-        "name": "바이러스 복제",
-        "description": "해킹한 적을 바이러스로 공격하면 바이러스가 8미터 이내의 적에게 퍼집니다.",
-        "name_en": "Viral Replication",
-        "description_en": "Hitting a hacked enemy with Virus spreads Virus to enemies within 8 meters."
+      "cybersecurity": {
+        "name": "사이버 보안",
+        "description": "생명력이 절반 미만인 아군에게는 사이버 스페이스의 치유량이 두 배로 증가합니다.",
+        "name_en": "Cybersecurity",
+        "description_en": "Cyberspace's healing is doubled on allies below half health."
       }
     },
     "symmetra": {
@@ -1135,9 +1161,9 @@
       },
       "anchor_bolts": {
         "name": "고정 나사",
-        "description": "포탑 설치의 투척 거리가 50% 증가합니다. 이제 포탑을 벽이나 천장에 설치할 수 있습니다.",
+        "description": "포탑 설치의 투척 거리가 25% 증가합니다. 이제 포탑을 벽이나 천장에 설치할 수 있습니다.",
         "name_en": "Anchor Bolts",
-        "description_en": "Deploy Turret's throw range is increased by 50% and it can now attach to walls and ceilings."
+        "description_en": "Deploy Turret's throw range is increased by 25% and it can now attach to walls and ceilings."
       },
       "overloaded_turret": {
         "name": "포탑 과부하",
@@ -1167,9 +1193,9 @@
       },
       "temporal_regen": {
         "name": "시간적 재생",
-        "description": "생명력 지속 재생이 50% 빠르게 발동합니다.",
+        "description": "생명력 지속 재생이 100% 빠르게 발동합니다.",
         "name_en": "Temporal Regen",
-        "description_en": "Passive health regeneration triggers 50% faster."
+        "description_en": "Passive health regeneration triggers 100% faster."
       }
     },
     "vendetta": {
@@ -1297,9 +1323,9 @@
       },
       "adaptive_barrier": {
         "name": "적응형 방벽",
-        "description": "적응형 보호막 활성화 시, 1.5초간 유지되는 방벽을 생성합니다.",
+        "description": "적응형 보호막 활성화 시, 1초간 유지되는 방벽을 생성합니다.",
         "name_en": "Adaptive Barrier",
-        "description_en": "Adaptive Shield generates a 1.5 second barrier on activation."
+        "description_en": "Adaptive Shield generates a 1 second barrier on activation."
       }
     },
     "wuyang": {

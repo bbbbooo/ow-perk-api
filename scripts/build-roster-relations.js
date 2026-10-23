@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 
-const checkedAt = "2026-08-25";
-const dataVersion = "2026-08-25.2";
+const defaultCheckedAt = "2026-08-25";
+const dataVersion = "2026-10-23.1";
 const defaultCaveat = "맵 구조, 양 팀 조합, 기술 재사용 대기시간과 숙련도에 따라 실제 영향은 달라질 수 있습니다.";
 const specs = [
   ["anran", "wuyang", "synergy", 0.6, "안란의 근거리 화염 압박에 우양이 원거리 회복과 이동 지원을 더해 진입과 이탈을 돕습니다.", "inferno_rush", "rushing_torrent"],
@@ -10,6 +10,14 @@ const specs = [
   ["ana", "brigitte", "synergy", 0.65, "브리기테가 방벽과 밀쳐내기로 아나에게 접근하는 적을 견제해 장거리 지원 각도를 지켜줍니다.", "barrier_shield_and_whip_shot", "long_range_support"],
   ["ana", "cassidy", "synergy", 0.55, "수면총으로 멈춘 적은 캐서디가 정밀 사격으로 후속 피해를 넣기 쉬운 표적이 됩니다.", "sleep_dart", "precision_hitscan"],
   ["dmon", "dva", "competition", 0.75, "두 영웅 모두 MEKA 기체와 수평 기동기를 활용하는 탱커로 역할 고정 5대5의 한 탱커 슬롯을 두고 경쟁합니다.", "power_barrier_and_propulsors", "defense_matrix_and_boosters"],
+  ["vendetta", "doctrine", "counter", 0.6, "최근 결투·한타 통계에서 벤데타가 독트린을 상대로 강한 압박을 보였습니다.", "recent_matchup_rating", "backline_pressure", { source: "counterwatch_doctrine", checkedAt: "2026-10-23", reasonKind: "playstyle", confidence: 0.79 }],
+  ["tracer", "doctrine", "counter", 0.59, "최근 결투·한타 통계에서 트레이서가 독트린을 빠르게 압박하는 상성을 보였습니다.", "recent_matchup_rating", "mobile_pressure", { source: "counterwatch_doctrine", checkedAt: "2026-10-23", reasonKind: "playstyle", confidence: 0.79 }],
+  ["genji", "doctrine", "counter", 0.59, "최근 결투·한타 통계에서 겐지가 독트린을 상대로 유리한 진입 구도를 만들었습니다.", "recent_matchup_rating", "mobile_pressure", { source: "counterwatch_doctrine", checkedAt: "2026-10-23", reasonKind: "playstyle", confidence: 0.79 }],
+  ["doctrine", "roadhog", "counter", 0.64, "최근 결투·한타 통계에서 독트린이 로드호그를 상대로 가장 강한 상성 중 하나를 보였습니다.", "recent_matchup_rating", "tank_matchup", { source: "counterwatch_doctrine", checkedAt: "2026-10-23", reasonKind: "playstyle", confidence: 0.79 }],
+  ["doctrine", "ramattra", "counter", 0.61, "최근 결투·한타 통계에서 독트린이 라마트라를 상대로 유리한 결과를 보였습니다.", "recent_matchup_rating", "tank_matchup", { source: "counterwatch_doctrine", checkedAt: "2026-10-23", reasonKind: "playstyle", confidence: 0.79 }],
+  ["doctrine", "mauga", "counter", 0.59, "최근 결투·한타 통계에서 독트린이 마우가를 상대로 유리한 결과를 보였습니다.", "recent_matchup_rating", "tank_matchup", { source: "counterwatch_doctrine", checkedAt: "2026-10-23", reasonKind: "playstyle", confidence: 0.79 }],
+  ["doctrine", "torbjorn", "synergy", 0.69, "최근 조합 통계에서 독트린과 토르비욘이 함께할 때 높은 성과를 보였습니다.", "recent_duo_performance", "sustained_damage", { source: "counterwatch_doctrine", checkedAt: "2026-10-23", reasonKind: "playstyle", confidence: 0.75 }],
+  ["doctrine", "symmetra", "synergy", 0.66, "최근 조합 통계에서 독트린과 시메트라가 함께할 때 높은 성과를 보였습니다.", "recent_duo_performance", "sustained_damage", { source: "counterwatch_doctrine", checkedAt: "2026-10-23", reasonKind: "playstyle", confidence: 0.75 }],
   ["domina", "symmetra", "synergy", 0.6, "도미나의 방벽·밀쳐내기와 시메트라의 순간이동기·감시 포탑이 좁은 구역의 공간 통제를 겹쳐 만듭니다.", "barrier_array_and_sonic_repulsors", "teleporter_and_sentry_turret"],
   ["doomfist", "kiriko", "synergy", 0.65, "키리코는 순보로 둠피스트의 진입을 따라가고 정화의 방울로 진입 직후의 해로운 효과를 완화할 수 있습니다.", "swift_step_and_protection_suzu", "seismic_slam_and_rocket_punch"],
   ["echo", "mercy", "synergy", 0.65, "수호천사로 비행 중인 에코를 따라가며 회복과 공격력 증폭을 지속할 수 있습니다.", "guardian_angel_and_damage_boost", "flight"],
@@ -42,23 +50,23 @@ const specs = [
   ["winston", "zenyatta", "synergy", 0.6, "부조화의 구슬이 붙은 표적에 윈스턴이 점프 팩으로 진입하면 팀의 집중 피해를 모으기 쉬워집니다.", "orb_of_discord", "jump_pack"],
 ];
 
-const relations = specs.map(([sourceHero, targetHero, type, strength, summaryKo, sourceAbility, targetTrait]) => ({
+const relations = specs.map(([sourceHero, targetHero, type, strength, summaryKo, sourceAbility, targetTrait, options = {}]) => ({
   id: `${sourceHero}__${targetHero}__${type}`,
   source_hero: sourceHero,
   target_hero: targetHero,
   type,
   strength,
-  confidence: 0.7,
-  reasons: [{ kind: type === "competition" ? "role_slot" : (type === "synergy" ? "playstyle" : "mechanic"), source_ability: sourceAbility, target_trait: targetTrait, summary_ko: summaryKo }],
+  confidence: options.confidence ?? 0.7,
+  reasons: [{ kind: options.reasonKind ?? (type === "competition" ? "role_slot" : (type === "synergy" ? "playstyle" : "mechanic")), source_ability: sourceAbility, target_trait: targetTrait, summary_ko: summaryKo }],
   contexts: { modes: ["competitive_5v5"], ranks: [], maps: [] },
   caveats_ko: defaultCaveat,
-  evidence: [{ source: "blizzard_heroes", kind: "official_ability_catalog", checked_at: checkedAt }],
+  evidence: [{ source: options.source ?? "blizzard_heroes", kind: options.source ? "aggregated_matchup_data" : "official_ability_catalog", checked_at: options.checkedAt ?? defaultCheckedAt }],
   status: "verified",
   valid_from_patch: null,
   valid_until_patch: null,
 }));
 
-const document = { schema_version: 1, data_version: dataVersion, last_reviewed_at: checkedAt, relations };
+const document = { schema_version: 1, data_version: dataVersion, last_reviewed_at: "2026-10-23", relations };
 const output = new URL("../src/data/relations/roster-relations.json", import.meta.url);
 await mkdir(new URL("../src/data/relations/", import.meta.url), { recursive: true });
 await writeFile(output, `${JSON.stringify(document, null, 2)}\n`);

@@ -43,6 +43,15 @@ test("한국어 별칭으로 영웅 관계를 조회한다", () => {
   assert.ok(data.sources.length > 0);
 });
 
+test("독트린의 카운터·피카운터·시너지를 제공한다", () => {
+  const data = getHeroRelations("독트");
+  assert.equal(data.hero, "doctrine");
+  assert.ok(data.counters.some((item) => item.target_hero === "roadhog"));
+  assert.ok(data.countered_by.some((item) => item.source_hero === "tracer"));
+  assert.ok(data.synergies.some((item) => item.target_hero === "torbjorn"));
+  assert.equal(data.last_reviewed_at, "2026-10-23");
+});
+
 test("관계 type 필터를 적용한다", () => {
   const data = getHeroRelations("디바", { type: "competition" });
   assert.equal(data.counters.length, 0);

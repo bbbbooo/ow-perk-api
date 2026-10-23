@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "data_version": "2026-08-25.2",
-  "last_reviewed_at": "2026-08-25",
+  "data_version": "2026-10-23.1",
+  "last_reviewed_at": "2026-10-23",
   "relations": [
     {
       "id": "anran__wuyang__synergy",
@@ -201,6 +201,278 @@
           "source": "blizzard_heroes",
           "kind": "official_ability_catalog",
           "checked_at": "2026-08-25"
+        }
+      ],
+      "status": "verified",
+      "valid_from_patch": null,
+      "valid_until_patch": null
+    },
+    {
+      "id": "vendetta__doctrine__counter",
+      "source_hero": "vendetta",
+      "target_hero": "doctrine",
+      "type": "counter",
+      "strength": 0.6,
+      "confidence": 0.79,
+      "reasons": [
+        {
+          "kind": "playstyle",
+          "source_ability": "recent_matchup_rating",
+          "target_trait": "backline_pressure",
+          "summary_ko": "최근 결투·한타 통계에서 벤데타가 독트린을 상대로 강한 압박을 보였습니다."
+        }
+      ],
+      "contexts": {
+        "modes": [
+          "competitive_5v5"
+        ],
+        "ranks": [],
+        "maps": []
+      },
+      "caveats_ko": "맵 구조, 양 팀 조합, 기술 재사용 대기시간과 숙련도에 따라 실제 영향은 달라질 수 있습니다.",
+      "evidence": [
+        {
+          "source": "counterwatch_doctrine",
+          "kind": "aggregated_matchup_data",
+          "checked_at": "2026-10-23"
+        }
+      ],
+      "status": "verified",
+      "valid_from_patch": null,
+      "valid_until_patch": null
+    },
+    {
+      "id": "tracer__doctrine__counter",
+      "source_hero": "tracer",
+      "target_hero": "doctrine",
+      "type": "counter",
+      "strength": 0.59,
+      "confidence": 0.79,
+      "reasons": [
+        {
+          "kind": "playstyle",
+          "source_ability": "recent_matchup_rating",
+          "target_trait": "mobile_pressure",
+          "summary_ko": "최근 결투·한타 통계에서 트레이서가 독트린을 빠르게 압박하는 상성을 보였습니다."
+        }
+      ],
+      "contexts": {
+        "modes": [
+          "competitive_5v5"
+        ],
+        "ranks": [],
+        "maps": []
+      },
+      "caveats_ko": "맵 구조, 양 팀 조합, 기술 재사용 대기시간과 숙련도에 따라 실제 영향은 달라질 수 있습니다.",
+      "evidence": [
+        {
+          "source": "counterwatch_doctrine",
+          "kind": "aggregated_matchup_data",
+          "checked_at": "2026-10-23"
+        }
+      ],
+      "status": "verified",
+      "valid_from_patch": null,
+      "valid_until_patch": null
+    },
+    {
+      "id": "genji__doctrine__counter",
+      "source_hero": "genji",
+      "target_hero": "doctrine",
+      "type": "counter",
+      "strength": 0.59,
+      "confidence": 0.79,
+      "reasons": [
+        {
+          "kind": "playstyle",
+          "source_ability": "recent_matchup_rating",
+          "target_trait": "mobile_pressure",
+          "summary_ko": "최근 결투·한타 통계에서 겐지가 독트린을 상대로 유리한 진입 구도를 만들었습니다."
+        }
+      ],
+      "contexts": {
+        "modes": [
+          "competitive_5v5"
+        ],
+        "ranks": [],
+        "maps": []
+      },
+      "caveats_ko": "맵 구조, 양 팀 조합, 기술 재사용 대기시간과 숙련도에 따라 실제 영향은 달라질 수 있습니다.",
+      "evidence": [
+        {
+          "source": "counterwatch_doctrine",
+          "kind": "aggregated_matchup_data",
+          "checked_at": "2026-10-23"
+        }
+      ],
+      "status": "verified",
+      "valid_from_patch": null,
+      "valid_until_patch": null
+    },
+    {
+      "id": "doctrine__roadhog__counter",
+      "source_hero": "doctrine",
+      "target_hero": "roadhog",
+      "type": "counter",
+      "strength": 0.64,
+      "confidence": 0.79,
+      "reasons": [
+        {
+          "kind": "playstyle",
+          "source_ability": "recent_matchup_rating",
+          "target_trait": "tank_matchup",
+          "summary_ko": "최근 결투·한타 통계에서 독트린이 로드호그를 상대로 가장 강한 상성 중 하나를 보였습니다."
+        }
+      ],
+      "contexts": {
+        "modes": [
+          "competitive_5v5"
+        ],
+        "ranks": [],
+        "maps": []
+      },
+      "caveats_ko": "맵 구조, 양 팀 조합, 기술 재사용 대기시간과 숙련도에 따라 실제 영향은 달라질 수 있습니다.",
+      "evidence": [
+        {
+          "source": "counterwatch_doctrine",
+          "kind": "aggregated_matchup_data",
+          "checked_at": "2026-10-23"
+        }
+      ],
+      "status": "verified",
+      "valid_from_patch": null,
+      "valid_until_patch": null
+    },
+    {
+      "id": "doctrine__ramattra__counter",
+      "source_hero": "doctrine",
+      "target_hero": "ramattra",
+      "type": "counter",
+      "strength": 0.61,
+      "confidence": 0.79,
+      "reasons": [
+        {
+          "kind": "playstyle",
+          "source_ability": "recent_matchup_rating",
+          "target_trait": "tank_matchup",
+          "summary_ko": "최근 결투·한타 통계에서 독트린이 라마트라를 상대로 유리한 결과를 보였습니다."
+        }
+      ],
+      "contexts": {
+        "modes": [
+          "competitive_5v5"
+        ],
+        "ranks": [],
+        "maps": []
+      },
+      "caveats_ko": "맵 구조, 양 팀 조합, 기술 재사용 대기시간과 숙련도에 따라 실제 영향은 달라질 수 있습니다.",
+      "evidence": [
+        {
+          "source": "counterwatch_doctrine",
+          "kind": "aggregated_matchup_data",
+          "checked_at": "2026-10-23"
+        }
+      ],
+      "status": "verified",
+      "valid_from_patch": null,
+      "valid_until_patch": null
+    },
+    {
+      "id": "doctrine__mauga__counter",
+      "source_hero": "doctrine",
+      "target_hero": "mauga",
+      "type": "counter",
+      "strength": 0.59,
+      "confidence": 0.79,
+      "reasons": [
+        {
+          "kind": "playstyle",
+          "source_ability": "recent_matchup_rating",
+          "target_trait": "tank_matchup",
+          "summary_ko": "최근 결투·한타 통계에서 독트린이 마우가를 상대로 유리한 결과를 보였습니다."
+        }
+      ],
+      "contexts": {
+        "modes": [
+          "competitive_5v5"
+        ],
+        "ranks": [],
+        "maps": []
+      },
+      "caveats_ko": "맵 구조, 양 팀 조합, 기술 재사용 대기시간과 숙련도에 따라 실제 영향은 달라질 수 있습니다.",
+      "evidence": [
+        {
+          "source": "counterwatch_doctrine",
+          "kind": "aggregated_matchup_data",
+          "checked_at": "2026-10-23"
+        }
+      ],
+      "status": "verified",
+      "valid_from_patch": null,
+      "valid_until_patch": null
+    },
+    {
+      "id": "doctrine__torbjorn__synergy",
+      "source_hero": "doctrine",
+      "target_hero": "torbjorn",
+      "type": "synergy",
+      "strength": 0.69,
+      "confidence": 0.75,
+      "reasons": [
+        {
+          "kind": "playstyle",
+          "source_ability": "recent_duo_performance",
+          "target_trait": "sustained_damage",
+          "summary_ko": "최근 조합 통계에서 독트린과 토르비욘이 함께할 때 높은 성과를 보였습니다."
+        }
+      ],
+      "contexts": {
+        "modes": [
+          "competitive_5v5"
+        ],
+        "ranks": [],
+        "maps": []
+      },
+      "caveats_ko": "맵 구조, 양 팀 조합, 기술 재사용 대기시간과 숙련도에 따라 실제 영향은 달라질 수 있습니다.",
+      "evidence": [
+        {
+          "source": "counterwatch_doctrine",
+          "kind": "aggregated_matchup_data",
+          "checked_at": "2026-10-23"
+        }
+      ],
+      "status": "verified",
+      "valid_from_patch": null,
+      "valid_until_patch": null
+    },
+    {
+      "id": "doctrine__symmetra__synergy",
+      "source_hero": "doctrine",
+      "target_hero": "symmetra",
+      "type": "synergy",
+      "strength": 0.66,
+      "confidence": 0.75,
+      "reasons": [
+        {
+          "kind": "playstyle",
+          "source_ability": "recent_duo_performance",
+          "target_trait": "sustained_damage",
+          "summary_ko": "최근 조합 통계에서 독트린과 시메트라가 함께할 때 높은 성과를 보였습니다."
+        }
+      ],
+      "contexts": {
+        "modes": [
+          "competitive_5v5"
+        ],
+        "ranks": [],
+        "maps": []
+      },
+      "caveats_ko": "맵 구조, 양 팀 조합, 기술 재사용 대기시간과 숙련도에 따라 실제 영향은 달라질 수 있습니다.",
+      "evidence": [
+        {
+          "source": "counterwatch_doctrine",
+          "kind": "aggregated_matchup_data",
+          "checked_at": "2026-10-23"
         }
       ],
       "status": "verified",

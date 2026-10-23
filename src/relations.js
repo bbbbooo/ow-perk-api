@@ -8,10 +8,11 @@ export const REASON_KINDS = Object.freeze(["mechanic", "playstyle", "role_slot"]
 const primaryRelationData = JSON.parse(readFileSync(new URL("./data/relations/relations.json", import.meta.url), "utf8"));
 const rosterRelationData = JSON.parse(readFileSync(new URL("./data/relations/roster-relations.json", import.meta.url), "utf8"));
 const expandedRelationData = JSON.parse(readFileSync(new URL("./data/relations/expanded-relations.json", import.meta.url), "utf8"));
+const relationDocuments = [primaryRelationData, rosterRelationData, expandedRelationData];
 const relationData = {
   ...primaryRelationData,
-  data_version: expandedRelationData.data_version,
-  last_reviewed_at: expandedRelationData.last_reviewed_at,
+  data_version: relationDocuments.map((document) => document.data_version).sort().at(-1),
+  last_reviewed_at: relationDocuments.map((document) => document.last_reviewed_at).sort().at(-1),
   relations: [...primaryRelationData.relations, ...rosterRelationData.relations, ...expandedRelationData.relations],
 };
 const sourceData = JSON.parse(readFileSync(new URL("./data/relations/relation-sources.json", import.meta.url), "utf8"));

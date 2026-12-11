@@ -4,11 +4,11 @@ import { readFileSync } from "node:fs";
 import {
   getHeroRelations,
   getPairRelations,
+  relationHeroSlugs,
   resolveDirectRelationHeroPair,
   resolveRelationHeroPair,
   validateRelationData,
 } from "../src/relations.js";
-import { knownHeroSlugs } from "../src/heroes.js";
 
 test("관계 데이터가 스키마 검증을 통과한다", () => {
   assert.deepEqual(validateRelationData(), []);
@@ -61,8 +61,8 @@ test("관계 type 필터를 적용한다", () => {
   ));
 });
 
-test("모든 영웅이 카운터·피카운터 3명과 시너지 2명 이상을 가진다", () => {
-  for (const slug of knownHeroSlugs) {
+test("상성 지원 영웅이 카운터·피카운터 3명과 시너지 2명 이상을 가진다", () => {
+  for (const slug of relationHeroSlugs) {
     const data = getHeroRelations(slug);
     assert.ok(data.counters.length >= 3, `${slug}가 카운터하는 영웅이 부족합니다.`);
     assert.ok(data.countered_by.length >= 3, `${slug}의 카운터 영웅이 부족합니다.`);

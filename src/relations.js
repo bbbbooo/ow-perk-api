@@ -4,6 +4,8 @@ import { knownHeroSlugs, koreanName, resolveKnownHero } from "./heroes.js";
 export const RELATION_TYPES = Object.freeze(["counter", "synergy", "competition"]);
 export const RELATION_STATUSES = Object.freeze(["candidate", "needs_review", "verified"]);
 export const REASON_KINDS = Object.freeze(["mechanic", "playstyle", "role_slot"]);
+// 허드슨은 특전만 지원하며, 상성 검수가 끝나면 관계 목록에 포함합니다.
+export const relationHeroSlugs = Object.freeze(knownHeroSlugs.filter((slug) => slug !== "hudson"));
 
 const primaryRelationData = JSON.parse(readFileSync(new URL("./data/relations/relations.json", import.meta.url), "utf8"));
 const rosterRelationData = JSON.parse(readFileSync(new URL("./data/relations/roster-relations.json", import.meta.url), "utf8"));
@@ -28,7 +30,7 @@ function requireCondition(condition, message, errors) {
 
 export function validateRelationData(relationsDocument = relationData, sourcesDocument = sourceData) {
   const errors = [];
-  const heroSlugs = new Set(knownHeroSlugs);
+  const heroSlugs = new Set(relationHeroSlugs);
   const sourceIds = new Set();
 
   requireCondition(Number.isInteger(relationsDocument.schema_version), "schema_version은 정수여야 합니다.", errors);
@@ -135,7 +137,8 @@ function heroSummary(slug) {
 }
 
 export function resolveRelationHero(input) {
-  return resolveKnownHero(input);
+  const hero = resolveKnownHero(input);
+  return hero && relationHeroSlugs.includes(hero.hero) ? hero : null;
 }
 
 export function resolveRelationHeroPair(input) {

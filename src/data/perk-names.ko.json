@@ -470,6 +470,32 @@
         "description_en": "Bonespur hits mark targets with spikes. Quick Melee and Violent Leap's slash detonate them for 30 explosive damage."
       }
     },
+    "hudson": {
+      "storm_protection": {
+        "name": "폭풍 방호",
+        "description": "전천후 우산 지속 시간이 1초 증가합니다.",
+        "name_en": "Storm Protection",
+        "description_en": "Weatherproof lasts 1 additional second."
+      },
+      "wiretap": {
+        "name": "도청",
+        "description": "생명력 팩으로 생명력을 30 추가로 회복하고, 생명력 팩을 주운 적을 드러냅니다.",
+        "name_en": "Wiretap",
+        "description_en": "Health packs restore 30 additional health and reveal enemies that pick them up."
+      },
+      "static_recharge": {
+        "name": "정전기 충전",
+        "description": "생명력 100을 보호막으로 전환합니다. 주먹다짐 적중 시 2초에 걸쳐 보호막을 75 재생합니다.",
+        "name_en": "Static Recharge",
+        "description_en": "Convert 100 health to shields. Roughhouse regenerates 75 shields over 2 seconds on impact."
+      },
+      "knockout": {
+        "name": "녹아웃",
+        "description": "처치 시 주먹다짐 재사용 대기시간을 초기화합니다.",
+        "name_en": "Knockout",
+        "description_en": "Eliminations reset the cooldown of Roughhouse."
+      }
+    },
     "illari": {
       "rapid_construction": {
         "name": "빠른 조립",
